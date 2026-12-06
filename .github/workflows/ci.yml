@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            config: Debug
+          - os: windows-latest
+            config: Release
+          - os: ubuntu-latest
+            config: Debug
+          - os: ubuntu-latest
+            config: Release
+          - os: macos-latest
+            config: Release
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.config }}
+
+      - name: Build
+        run: cmake --build build --config ${{ matrix.config }} -j
+
+      - name: Test
+        run: ctest --test-dir build -C ${{ matrix.config }} --output-on-failure
+
+      - name: Run Benchmark (Release)
+        if: matrix.config == 'Release'
+        run: |
+          if [ -f build/Release/chrono_bench.exe ]; then
+            ./build/Release/chrono_bench.exe
+          else
+            ./build/chrono_bench
+          fi
+        shell: bash

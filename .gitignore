@@ -1,0 +1,30 @@
+# Build artifacts
+build/
+out/
+cmake-build-*/
+.vs/
+
+# Compiled binaries & libraries
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.so
+*.dylib
+*.a
+*.o
+*.obj
+
+# Test / benchmark runtime data
+*.tsseg
+*.wal
+bench_data/
+test_data/
+
+# IDE
+.vscode/
+.idea/
+*.user
+*.suo
